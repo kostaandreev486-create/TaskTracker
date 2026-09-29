@@ -1,1 +1,18 @@
 *.tmp
+
+# Build results
+bin/
+obj/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+temp/
+
+# Manual backups
+backup/
+
+# Local files
+notes_local.txt
