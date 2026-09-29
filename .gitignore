@@ -16,3 +16,6 @@ backup/
 
 # Local files
 notes_local.txt
+
+# Local configuration
+config/appsettings.Development.json
