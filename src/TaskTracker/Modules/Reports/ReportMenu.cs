@@ -17,6 +17,7 @@ public class ReportMenu
 
     public void Run()
     {
+        Console.Clear();
         Console.WriteLine("=== Отчёты ===");
         Console.WriteLine("1. Сводка");
         Console.WriteLine("2. Просроченные задачи");
@@ -24,36 +25,53 @@ public class ReportMenu
         Console.Write("Выберите действие: ");
 
         var command = Console.ReadLine();
+        Console.WriteLine();
 
-        if (command == "1")
+        switch (command)
         {
-            Console.WriteLine(_reportService.BuildSummary());
+            case "1":
+                Console.WriteLine(_reportService.BuildSummary());
+                break;
+            case "2":
+                ShowOverdueTasks();
+                break;
+            case "3":
+                ExportCsv();
+                break;
+            default:
+                Console.WriteLine("Неизвестная команда.");
+                break;
+        }
+    }
+
+    private void ShowOverdueTasks()
+    {
+        var tasks = _reportService.GetOverdueTasks();
+
+        Console.WriteLine("=== Просроченные задачи ===");
+
+        if (tasks.Count == 0)
+        {
+            Console.WriteLine("Просроченных задач нет.");
+            return;
         }
 
-        if (command == "2")
+        foreach (var task in tasks)
         {
-            var tasks = _reportService.GetOverdueTasks();
-
-            if (tasks.Count == 0)
-                Console.WriteLine("Просроченных задач нет.");
-
-            foreach (var task in tasks)
-            {
-                Console.WriteLine($"{task.Id}. {task.Title} | срок: {task.DueDate:dd.MM.yyyy} | статус: {task.Status}");
-            }
+            Console.WriteLine($"{task.Id}. {task.Title} | срок: {task.DueDate:dd.MM.yyyy} | статус: {task.Status}");
         }
+    }
 
-        if (command == "3")
+    private void ExportCsv()
+    {
+        try
         {
-            try
-            {
-                var path = _exporter.Export(_taskService.GetAll());
-                Console.WriteLine("Отчёт сохранён: " + path);
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                Console.WriteLine("Ошибка экспорта CSV: " + ex.Message);
-            }
+            var path = _exporter.Export(_taskService.GetAll());
+            Console.WriteLine("Отчёт сохранён: " + path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Console.WriteLine("Ошибка экспорта CSV: " + ex.Message);
         }
     }
 }
