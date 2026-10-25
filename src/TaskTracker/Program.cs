@@ -1,5 +1,6 @@
 using System.Globalization;
 using TaskTracker.Models;
+using TaskTracker.Modules.Reports;
 using TaskTracker.Services;
 
 var storage = new TaskStorage("data/tasks.json");
@@ -10,7 +11,7 @@ while (true)
 {
     Console.Clear();
     Console.WriteLine("==============================");
-    Console.WriteLine(" TASKTRACKER 2.0");
+    Console.WriteLine(" TASKTRACKER 2.1");
     Console.WriteLine("==============================");
     Console.WriteLine("1. Показать задачи");
     Console.WriteLine("2. Создать задачу");
@@ -19,6 +20,7 @@ while (true)
     Console.WriteLine("5. Поиск");
     Console.WriteLine("6. Фильтр по статусу");
     Console.WriteLine("7. Фильтр по приоритету");
+    Console.WriteLine("8. Отчёты и экспорт");
     Console.WriteLine("0. Выход");
     Console.Write("\nВыберите действие: ");
 
@@ -49,6 +51,10 @@ while (true)
             break;
         case "7":
             FilterByPriority(taskService);
+            break;
+        case "8":
+            new ReportMenu(taskService).Run();
+            Pause();
             break;
         case "0":
         case null: // конец ввода (Ctrl+Z) — корректный выход вместо бесконечного цикла
