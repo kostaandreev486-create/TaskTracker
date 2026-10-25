@@ -1,0 +1,22 @@
+[
+  {
+    "Id": 1,
+    "Title": "Проверить отчёт",
+    "Description": "Пример задачи для демонстрации формата",
+    "Assignee": "Иванов",
+    "Priority": 1,
+    "Status": 0,
+    "DueDate": null,
+    "CreatedAt": "2026-10-25T00:00:00+03:00"
+  },
+  {
+    "Id": 2,
+    "Title": "Обновить документацию",
+    "Description": "",
+    "Assignee": "Петров",
+    "Priority": 2,
+    "Status": 2,
+    "DueDate": "2026-10-20T00:00:00",
+    "CreatedAt": "2026-10-25T00:00:00+03:00"
+  }
+]

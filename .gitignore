@@ -21,5 +21,6 @@ notes_local.txt
 config/appsettings.Development.json
 
 # Runtime data of the application (created by dotnet run)
+data/tasks.json
 src/TaskTracker/data/
 src/TaskTracker/reports/
