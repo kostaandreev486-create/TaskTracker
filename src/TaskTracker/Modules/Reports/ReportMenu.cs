@@ -45,7 +45,15 @@ public class ReportMenu
 
         if (command == "3")
         {
-            _exporter.Export(_taskService.GetAll());
+            try
+            {
+                var path = _exporter.Export(_taskService.GetAll());
+                Console.WriteLine("Отчёт сохранён: " + path);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Console.WriteLine("Ошибка экспорта CSV: " + ex.Message);
+            }
         }
     }
 }
