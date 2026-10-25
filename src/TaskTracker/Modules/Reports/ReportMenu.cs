@@ -33,9 +33,13 @@ public class ReportMenu
         if (command == "2")
         {
             var tasks = _reportService.GetOverdueTasks();
+
+            if (tasks.Count == 0)
+                Console.WriteLine("Просроченных задач нет.");
+
             foreach (var task in tasks)
             {
-                Console.WriteLine(task.Id + " " + task.Title + " " + task.DueDate);
+                Console.WriteLine($"{task.Id}. {task.Title} | срок: {task.DueDate:dd.MM.yyyy} | статус: {task.Status}");
             }
         }
 

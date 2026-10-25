@@ -13,6 +13,14 @@ public class TaskReportService
         _taskService = taskService;
     }
 
+    // Просроченной считается только незавершённая задача, у которой указан срок и он уже прошёл
+    public static bool IsOverdue(TaskItem task, DateTime today)
+    {
+        return task.Status != TaskState.Completed
+            && task.DueDate.HasValue
+            && task.DueDate.Value.Date < today;
+    }
+
     public string BuildSummary()
     {
         var tasks = _taskService.GetAll().ToList();
@@ -30,7 +38,9 @@ public class TaskReportService
         var inProgress = tasks.Count(t => t.Status == TaskState.InProgress);
         var completed = tasks.Count(t => t.Status == TaskState.Completed);
         var completionPercent = Math.Round(completed * 100.0 / tasks.Count, 1);
-        var overdue = tasks.Count(t => t.DueDate!.Value < DateTime.Now);
+        var today = DateTime.Today;
+        var overdue = tasks.Count(t => IsOverdue(t, today));
+        var withoutDueDate = tasks.Count(t => !t.DueDate.HasValue);
         var highPriority = tasks.Count(t => t.Priority == TaskPriority.High);
         var withoutAssignee = tasks.Count(t => string.IsNullOrWhiteSpace(t.Assignee));
 
@@ -47,7 +57,8 @@ public class TaskReportService
         builder.AppendLine("В работе: " + inProgress);
         builder.AppendLine("Выполнено: " + completed);
         builder.AppendLine($"Процент выполнения: {completionPercent:0.#}%");
-        builder.AppendLine("Просрочено: " + overdue);
+        builder.AppendLine("Просрочено (незавершённые): " + overdue);
+        builder.AppendLine("Без срока: " + withoutDueDate);
         builder.AppendLine("Высокий приоритет: " + highPriority);
         builder.AppendLine("Без исполнителя: " + withoutAssignee);
         builder.AppendLine("Самый загруженный исполнитель: " + mostLoadedAssignee);
@@ -56,8 +67,11 @@ public class TaskReportService
 
     public List<TaskItem> GetOverdueTasks()
     {
+        var today = DateTime.Today;
+
         return _taskService.GetAll()
-            .Where(t => t.DueDate!.Value < DateTime.Now)
+            .Where(t => IsOverdue(t, today))
+            .OrderBy(t => t.DueDate)
             .ToList();
     }
 }
