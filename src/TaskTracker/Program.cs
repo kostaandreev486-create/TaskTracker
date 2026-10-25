@@ -3,9 +3,15 @@ using TaskTracker.Models;
 using TaskTracker.Modules.Reports;
 using TaskTracker.Services;
 
-var storage = new TaskStorage("data/tasks.json");
+const string DataFile = "data/tasks.json";
+
+var storage = new TaskStorage(DataFile);
 var tasks = storage.Load();
 var taskService = new TaskService(tasks);
+
+// Данные и отчёты лежат в одном базовом каталоге: <base>/data/tasks.json и <base>/reports/tasks.csv
+var baseDirectory = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(DataFile)))!;
+var reportFile = Path.Combine(baseDirectory, "reports", "tasks.csv");
 
 while (true)
 {
@@ -53,7 +59,7 @@ while (true)
             FilterByPriority(taskService);
             break;
         case "8":
-            new ReportMenu(taskService).Run();
+            new ReportMenu(taskService, reportFile).Run();
             Pause();
             break;
         case "0":

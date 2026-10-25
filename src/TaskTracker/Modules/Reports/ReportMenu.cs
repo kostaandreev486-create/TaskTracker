@@ -8,11 +8,12 @@ public class ReportMenu
     private readonly CsvReportExporter _exporter;
     private readonly TaskService _taskService;
 
-    public ReportMenu(TaskService taskService)
+    // csvFilePath передаётся из Program.cs, чтобы отчёт сохранялся рядом с каталогом data
+    public ReportMenu(TaskService taskService, string? csvFilePath = null)
     {
         _taskService = taskService;
         _reportService = new TaskReportService(taskService);
-        _exporter = new CsvReportExporter();
+        _exporter = new CsvReportExporter(csvFilePath);
     }
 
     public void Run()

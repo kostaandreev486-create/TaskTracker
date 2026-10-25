@@ -8,7 +8,8 @@ public class CsvReportExporter
 {
     private readonly string _filePath;
 
-    // По умолчанию отчёт сохраняется в каталог reports рядом с data (каталог запуска программы)
+    // Путь передаётся из Program.cs (каталог reports рядом с data).
+    // Значение по умолчанию reports/tasks.csv используется только при создании экспортёра без пути.
     public CsvReportExporter(string? filePath = null)
     {
         _filePath = filePath ?? Path.Combine("reports", "tasks.csv");
