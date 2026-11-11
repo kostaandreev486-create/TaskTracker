@@ -47,9 +47,9 @@ public class TaskReportService
         var mostLoadedAssignee = tasks
             .Where(t => !string.IsNullOrWhiteSpace(t.Assignee))
             .GroupBy(t => t.Assignee.Trim(), StringComparer.OrdinalIgnoreCase)
-            .OrderByDescending(g => g.Count())
-            .ThenBy(g => g.Key)
-            .Select(g => $"{g.Key} ({g.Count()})")
+            .OrderByDescending(group => group.Count())
+            .ThenBy(group => group.Key)
+            .Select(group => $"{group.Key} ({group.Count()})")
             .FirstOrDefault() ?? "нет назначенных задач";
 
         builder.AppendLine("Всего задач: " + tasks.Count);
