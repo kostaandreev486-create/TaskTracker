@@ -26,7 +26,7 @@ public class TaskService
 
         task.Id = tasks.Count == 0
             ? 1
-            : tasks.Max(t => t.Id) + 1;
+            : tasks.Max(task => task.Id) + 1;
 
         task.CreatedAt = DateTime.Now;
 
@@ -35,7 +35,7 @@ public class TaskService
 
     public TaskItem? GetById(int id)
     {
-        return tasks.FirstOrDefault(t => t.Id == id);
+        return tasks.FirstOrDefault(task => task.Id == id);
     }
 
     public bool Delete(int id)
