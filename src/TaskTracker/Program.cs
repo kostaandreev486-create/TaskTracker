@@ -15,20 +15,7 @@ var reportFile = Path.Combine(baseDirectory, "reports", "tasks.csv");
 
 while (true)
 {
-    Console.Clear();
-    Console.WriteLine("==============================");
-    Console.WriteLine(" TASKTRACKER 2.1.1");
-    Console.WriteLine("==============================");
-    Console.WriteLine("1. Показать задачи");
-    Console.WriteLine("2. Создать задачу");
-    Console.WriteLine("3. Изменить задачу");
-    Console.WriteLine("4. Удалить задачу");
-    Console.WriteLine("5. Поиск");
-    Console.WriteLine("6. Фильтр по статусу");
-    Console.WriteLine("7. Фильтр по приоритету");
-    Console.WriteLine("8. Отчёты и экспорт");
-    Console.WriteLine("0. Выход");
-    Console.Write("\nВыберите действие: ");
+    ShowMainMenu();
 
     var choice = Console.ReadLine();
 
@@ -38,41 +25,7 @@ while (true)
         break;
     }
 
-    switch (choice)
-    {
-        case "1":
-            ShowTasks(taskService.GetAll());
-            break;
-        case "2":
-            AddTask(taskService);
-            storage.Save(taskService.GetAll());
-            break;
-        case "3":
-            EditTask(taskService);
-            storage.Save(taskService.GetAll());
-            break;
-        case "4":
-            DeleteTask(taskService);
-            storage.Save(taskService.GetAll());
-            break;
-        case "5":
-            SearchTasks(taskService);
-            break;
-        case "6":
-            FilterByStatus(taskService);
-            break;
-        case "7":
-            FilterByPriority(taskService);
-            break;
-        case "8":
-            new ReportMenu(taskService, reportFile).Run();
-            Pause();
-            break;
-        default:
-            Console.WriteLine("Неизвестная команда.");
-            Pause();
-            break;
-    }
+    HandleMenuChoice(storage, taskService, reportFile, choice);
 }
 
 static void ShowTasks(List<TaskItem> tasks)
@@ -301,4 +254,61 @@ static void Pause()
     Console.WriteLine();
     Console.WriteLine("Нажмите Enter для продолжения...");
     Console.ReadLine();
+}
+
+static void ShowMainMenu()
+{
+    Console.Clear();
+    Console.WriteLine("==============================");
+    Console.WriteLine(" TASKTRACKER 2.1.1");
+    Console.WriteLine("==============================");
+    Console.WriteLine("1. Показать задачи");
+    Console.WriteLine("2. Создать задачу");
+    Console.WriteLine("3. Изменить задачу");
+    Console.WriteLine("4. Удалить задачу");
+    Console.WriteLine("5. Поиск");
+    Console.WriteLine("6. Фильтр по статусу");
+    Console.WriteLine("7. Фильтр по приоритету");
+    Console.WriteLine("8. Отчёты и экспорт");
+    Console.WriteLine("0. Выход");
+    Console.Write("\nВыберите действие: ");
+}
+
+static void HandleMenuChoice(TaskStorage storage, TaskService taskService, string reportFile, string choice)
+{
+    switch (choice)
+    {
+        case "1":
+            ShowTasks(taskService.GetAll());
+            break;
+        case "2":
+            AddTask(taskService);
+            storage.Save(taskService.GetAll());
+            break;
+        case "3":
+            EditTask(taskService);
+            storage.Save(taskService.GetAll());
+            break;
+        case "4":
+            DeleteTask(taskService);
+            storage.Save(taskService.GetAll());
+            break;
+        case "5":
+            SearchTasks(taskService);
+            break;
+        case "6":
+            FilterByStatus(taskService);
+            break;
+        case "7":
+            FilterByPriority(taskService);
+            break;
+        case "8":
+            new ReportMenu(taskService, reportFile).Run();
+            Pause();
+            break;
+        default:
+            Console.WriteLine("Неизвестная команда.");
+            Pause();
+            break;
+    }
 }
