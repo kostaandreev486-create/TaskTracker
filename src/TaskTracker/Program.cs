@@ -32,6 +32,12 @@ while (true)
 
     var choice = Console.ReadLine();
 
+    if (choice == null || choice == "0") // конец ввода (Ctrl+Z) или «0» — сохранить и выйти
+    {
+        storage.Save(taskService.GetAll());
+        break;
+    }
+
     switch (choice)
     {
         case "1":
@@ -62,10 +68,6 @@ while (true)
             new ReportMenu(taskService, reportFile).Run();
             Pause();
             break;
-        case "0":
-        case null: // конец ввода (Ctrl+Z) — корректный выход вместо бесконечного цикла
-            storage.Save(taskService.GetAll());
-            return;
         default:
             Console.WriteLine("Неизвестная команда.");
             Pause();
