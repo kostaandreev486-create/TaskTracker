@@ -19,10 +19,14 @@ public class TaskService
     public void Add(TaskItem task)
     {
         if (task == null)
+        {
             throw new ArgumentNullException(nameof(task));
+        }
 
         if (string.IsNullOrWhiteSpace(task.Title))
+        {
             throw new ArgumentException("Название задачи не может быть пустым.");
+        }
 
         task.Id = tasks.Count == 0
             ? 1
@@ -43,7 +47,9 @@ public class TaskService
         var task = GetById(id);
 
         if (task == null)
+        {
             return false;
+        }
 
         tasks.Remove(task);
         return true;
@@ -52,7 +58,9 @@ public class TaskService
     public List<TaskItem> Search(string query)
     {
         if (string.IsNullOrWhiteSpace(query))
-            return new List<TaskItem>();
+        {
+            return [];
+        }
 
         return tasks
             .Where(t => t.Title.Contains(

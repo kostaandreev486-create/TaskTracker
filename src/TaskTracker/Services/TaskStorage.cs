@@ -17,15 +17,19 @@ public class TaskStorage
     public List<TaskItem> Load()
     {
         if (!File.Exists(filePath))
-            return new List<TaskItem>();
+        {
+            return [];
+        }
 
         var json = File.ReadAllText(filePath);
 
         if (string.IsNullOrWhiteSpace(json))
-            return new List<TaskItem>();
+        {
+            return [];
+        }
 
         return JsonSerializer.Deserialize<List<TaskItem>>(json)
-            ?? new List<TaskItem>();
+            ?? [];
     }
 
     public void Save(List<TaskItem> tasks)
@@ -33,7 +37,9 @@ public class TaskStorage
         var directory = Path.GetDirectoryName(filePath);
 
         if (!string.IsNullOrWhiteSpace(directory))
+        {
             Directory.CreateDirectory(directory);
+        }
 
         var json = JsonSerializer.Serialize(
             tasks,

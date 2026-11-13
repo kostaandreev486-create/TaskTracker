@@ -22,7 +22,9 @@ public class CsvReportExporter
         var directory = Path.GetDirectoryName(fullPath);
 
         if (!string.IsNullOrEmpty(directory))
+        {
             Directory.CreateDirectory(directory);
+        }
 
         var lines = new List<string>
         {
@@ -50,8 +52,10 @@ public class CsvReportExporter
     {
         value ??= string.Empty;
 
-        if (value.IndexOfAny(new[] { ',', '"', ';', '\r', '\n' }) < 0)
+        if (value.IndexOfAny([',', '"', ';', '\r', '\n']) < 0)
+        {
             return value;
+        }
 
         return "\"" + value.Replace("\"", "\"\"") + "\"";
     }

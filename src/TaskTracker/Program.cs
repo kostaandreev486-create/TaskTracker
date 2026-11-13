@@ -116,12 +116,16 @@ static void EditTask(TaskService service)
     Console.Write($"Название ({task.Title}): ");
     var title = Console.ReadLine();
     if (!string.IsNullOrWhiteSpace(title))
+    {
         task.Title = title;
+    }
 
     Console.Write($"Исполнитель ({task.Assignee}): ");
     var assignee = Console.ReadLine();
     if (!string.IsNullOrWhiteSpace(assignee))
+    {
         task.Assignee = assignee;
+    }
 
     task.Priority = ReadPriority(task.Priority);
     task.Status = ReadStatus(task.Status);
@@ -144,9 +148,13 @@ static void DeleteTask(TaskService service)
     }
 
     if (service.Delete(id))
+    {
         Console.WriteLine("Задача удалена.");
+    }
     else
+    {
         Console.WriteLine("Задача не найдена.");
+    }
 
     Pause();
 }
@@ -236,14 +244,20 @@ static DateTime? ReadDueDate(DateTime? current)
     var input = Console.ReadLine()?.Trim();
 
     if (string.IsNullOrEmpty(input))
+    {
         return current;
+    }
 
     if (input == "-")
+    {
         return null;
+    }
 
     if (DateTime.TryParseExact(input, "dd.MM.yyyy", CultureInfo.InvariantCulture,
             DateTimeStyles.None, out var date))
+    {
         return date;
+    }
 
     Console.WriteLine("Неверный формат даты, срок не изменён.");
     return current;
