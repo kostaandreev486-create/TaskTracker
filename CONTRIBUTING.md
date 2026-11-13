@@ -22,15 +22,20 @@ TaskTracker — консольное приложение без сервера 
 `data/tasks.json` **относительно текущего каталога**, поэтому запускать нужно из `src/TaskTracker`.
 
 ```
-git clone https://github.com/kostaandreev486-create/TaskTracker.git
+git clone --branch practice/m04 https://github.com/kostaandreev486-create/TaskTracker.git
 cd TaskTracker
-dotnet restore TaskTracker.sln
-dotnet build TaskTracker.sln
+dotnet restore src/TaskTracker/TaskTracker.csproj
+dotnet build src/TaskTracker/TaskTracker.csproj
 cd src/TaskTracker
 dotnet run
 ```
 
 В Windows то же самое делает `scripts\run.bat` (двойной щелчок).
+
+Пока модуль не влит в `main`, при клонировании нужна ветка `practice/m04`:
+в основной ветке ещё нет командных настроек. После слияния можно клонировать без `--branch`.
+Команды явно указывают `.csproj`: в исходном `TaskTracker.sln` нет конфигураций сборки,
+и `dotnet build TaskTracker.sln` может сообщить об успехе, ничего не собрав.
 
 Данные:
 - При первом запуске список задач пустой; файл `src/TaskTracker/data/tasks.json` создаётся при выходе (пункт меню «0»).
@@ -70,15 +75,16 @@ Extensions (Ctrl+Shift+X) → в поиске `@recommended` → установ�
 Линтер — `dotnet format` (входит в .NET SDK) с правилами из `.editorconfig`. Команды — из корня проекта:
 
 ```
-dotnet format TaskTracker.sln --verify-no-changes
-dotnet format TaskTracker.sln
+dotnet format src/TaskTracker/TaskTracker.csproj --verify-no-changes
+dotnet format src/TaskTracker/TaskTracker.csproj
 ```
 
 Первая команда только проверяет: код возврата 0 и пустой вывод — ошибок нет;
 код 2 и строки `warning IDE…` — есть нарушения. Вторая команда исправляет всё, что можно исправить автоматически.
 
 Перед каждым коммитом: сохраните файлы (форматирование — Shift+Alt+F в VS Code или Ctrl+K, Ctrl+D в Visual Studio),
-выполните `dotnet format TaskTracker.sln --verify-no-changes` и `dotnet build TaskTracker.sln` — обе команды без ошибок.
+выполните `dotnet format src/TaskTracker/TaskTracker.csproj --verify-no-changes`
+и `dotnet build src/TaskTracker/TaskTracker.csproj` — обе команды без ошибок.
 
 ## 5. Ветки и коммиты
 
