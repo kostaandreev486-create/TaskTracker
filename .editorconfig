@@ -1,0 +1,47 @@
+# Общие правила оформления файлов проекта TaskTracker.
+# Их читают Visual Studio, VS Code (C# Dev Kit и расширение EditorConfig), Rider и dotnet format.
+# Справка: https://editorconfig.org
+root = true
+
+# Все файлы: UTF-8, окончания строк LF, отступ 4 пробела, пустая строка в конце файла
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# Markdown: два пробела в конце строки — это перенос строки, их не удаляем
+[*.md]
+trim_trailing_whitespace = false
+
+# JSON, XML и файлы проекта — отступ 2 пробела (так они уже оформлены в проекте)
+[*.{json,xml,csproj,props,targets,yml,yaml}]
+indent_size = 2
+
+# Командные файлы Windows — CRLF (как в .gitattributes)
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# Файл решения Visual Studio записывает сама среда: табуляция и CRLF
+[*.sln]
+end_of_line = crlf
+indent_style = tab
+
+# Код C#: правила форматирования Roslyn (их применяют Shift+Alt+F в VS Code,
+# Ctrl+K, Ctrl+D в Visual Studio и dotnet format)
+[*.cs]
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_new_line_before_members_in_object_initializers = true
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_after_cast = false
+csharp_preserve_single_line_statements = true
+csharp_preserve_single_line_blocks = true
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
