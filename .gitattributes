@@ -1,0 +1,23 @@
+# Окончания строк для всех участников, независимо от их настройки core.autocrlf:
+# в репозитории все текстовые файлы хранятся с LF, и в рабочей папке они тоже LF.
+* text=auto eol=lf
+
+# Командные файлы Windows и решение Visual Studio — с CRLF в рабочей папке
+# (в репозитории всё равно хранятся с LF).
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sln text eol=crlf
+
+# Двоичные файлы: без преобразования окончаний строк и без построчного diff.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.zip  binary
+*.exe  binary
+*.dll  binary
