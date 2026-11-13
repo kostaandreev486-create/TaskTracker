@@ -1,0 +1,36 @@
+{
+    // Общие настройки проекта: файл лежит в .vscode/ и попадает в репозиторий.
+    // Отступы и окончания строк дублируют .editorconfig — на случай, если расширение EditorConfig не установлено.
+    "files.encoding": "utf8",
+    "files.eol": "\n",
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false,
+    "editor.rulers": [120],
+
+    "[csharp]": {
+        "editor.defaultFormatter": "ms-dotnettools.csharp"
+    },
+    "[json]": {
+        "editor.tabSize": 2
+    },
+    "[markdown]": {
+        "files.trimTrailingWhitespace": false
+    },
+
+    // C# Dev Kit открывает решение проекта, а не ищет его сам
+    "dotnet.defaultSolution": "TaskTracker.sln",
+
+    "files.exclude": {
+        "**/.git": true,
+        "**/bin": true,
+        "**/obj": true
+    },
+    "search.exclude": {
+        "temp/**": true,
+        "**/bin/**": true,
+        "**/obj/**": true
+    }
+}

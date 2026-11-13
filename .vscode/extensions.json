@@ -1,0 +1,8 @@
+{
+    // VS Code предложит установить эти расширения при открытии проекта
+    "recommendations": [
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.csharp",
+        "EditorConfig.EditorConfig"
+    ]
+}
