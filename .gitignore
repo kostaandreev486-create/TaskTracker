@@ -24,3 +24,11 @@ config/appsettings.Development.json
 data/tasks.json
 src/TaskTracker/data/
 src/TaskTracker/reports/
+
+# Personal IDE files (module 4)
+.vs/
+*.user
+*.suo
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
