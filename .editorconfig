@@ -45,3 +45,34 @@ csharp_preserve_single_line_statements = true
 csharp_preserve_single_line_blocks = true
 dotnet_sort_system_directives_first = true
 dotnet_separate_import_directive_groups = false
+
+# ---------------------------------------------------------------------------
+# Правила линтера: их проверяет dotnet format --verify-no-changes.
+# warning — нарушение считается ошибкой проверки; none — правило отключено.
+# Справка: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/code-style-rule-options
+# ---------------------------------------------------------------------------
+
+# IDE0055: код отформатирован по правилам выше
+dotnet_diagnostic.IDE0055.severity = warning
+
+# IDE0011: тело if / else / for / while всегда в фигурных скобках
+csharp_prefer_braces = true
+dotnet_diagnostic.IDE0011.severity = warning
+
+# IDE0161: пространство имён на уровне файла (namespace X;)
+csharp_style_namespace_declarations = file_scoped
+dotnet_diagnostic.IDE0161.severity = warning
+
+# IDE0028, IDE0300, IDE0301: пустые и простые коллекции записываются выражением коллекции []
+dotnet_style_prefer_collection_expression = true
+dotnet_diagnostic.IDE0028.severity = warning
+dotnet_diagnostic.IDE0300.severity = warning
+dotnet_diagnostic.IDE0301.severity = warning
+
+# IDE0305 отключено: замена цепочки LINQ .Where(...).ToList() на [.. ] хуже читается
+dotnet_diagnostic.IDE0305.severity = none
+
+# IDE0290 отключено: основной конструктор (C# 12) меняет вид всех классов сервисов,
+# команда оставляет обычные конструкторы с полями readonly
+csharp_style_prefer_primary_constructors = false
+dotnet_diagnostic.IDE0290.severity = none
