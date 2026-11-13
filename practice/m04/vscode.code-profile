@@ -1,0 +1,4 @@
+{
+  "name": "ПП03 М04",
+  "extensions": "[{\"identifier\": {\"id\": \"editorconfig.editorconfig\", \"uuid\": \"f60a60a6-95ba-42d4-b41c-3d24c1b89588\"}, \"displayName\": \"EditorConfig\", \"applicationScoped\": false}, {\"identifier\": {\"id\": \"ms-dotnettools.csdevkit\", \"uuid\": \"7ad42776-8f7e-4214-bf67-4f0b518ef629\"}, \"displayName\": \"C# Dev Kit\", \"applicationScoped\": false}, {\"identifier\": {\"id\": \"ms-dotnettools.csharp\", \"uuid\": \"d0bfc4ab-1d3a-4487-8782-7cf6027b4fff\"}, \"displayName\": \"C#\", \"applicationScoped\": false}, {\"identifier\": {\"id\": \"ms-dotnettools.vscode-dotnet-runtime\", \"uuid\": \"1aab81a1-b3d9-4aef-976b-577d5d90fe3f\"}, \"displayName\": \".NET Install Tool\", \"applicationScoped\": false}]"
+}
