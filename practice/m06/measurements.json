@@ -1,0 +1,236 @@
+{
+  "measurementDate": "2026-11-18",
+  "devtoolsDates": [
+    "2026-11-18",
+    "2026-11-19"
+  ],
+  "benchmarks": [
+    {
+      "browser": "chrome",
+      "test": "speedometer",
+      "url": "https://browserbench.org/Speedometer3.1/#summary",
+      "done": true,
+      "score": "34.4",
+      "elapsedSeconds": 46.654,
+      "viewport": [
+        1920,
+        955
+      ],
+      "confidence": "± 3.4"
+    },
+    {
+      "browser": "chrome",
+      "test": "jetstream",
+      "url": "https://browserbench.org/JetStream2.2/",
+      "done": true,
+      "score": "294.820\nScore",
+      "elapsedSeconds": 543.964,
+      "viewport": [
+        1920,
+        955
+      ]
+    },
+    {
+      "browser": "chrome",
+      "test": "motionmark",
+      "url": "https://browserbench.org/MotionMark1.3.2/",
+      "done": true,
+      "score": "1461.59",
+      "elapsedSeconds": 366.18,
+      "viewport": [
+        1920,
+        955
+      ],
+      "fps": 144
+    },
+    {
+      "browser": "edge",
+      "test": "speedometer",
+      "url": "https://browserbench.org/Speedometer3.1/#summary",
+      "done": true,
+      "score": "36.4",
+      "elapsedSeconds": 45.138,
+      "viewport": [
+        1920,
+        955
+      ],
+      "confidence": "± 2.3"
+    },
+    {
+      "browser": "edge",
+      "test": "jetstream",
+      "url": "https://browserbench.org/JetStream2.2/",
+      "done": true,
+      "score": "391.930\nScore",
+      "elapsedSeconds": 63.277,
+      "viewport": [
+        1920,
+        955
+      ]
+    },
+    {
+      "browser": "edge",
+      "test": "motionmark",
+      "url": "https://browserbench.org/MotionMark1.3.2/",
+      "done": true,
+      "score": "1702.35",
+      "elapsedSeconds": 345.487,
+      "viewport": [
+        1920,
+        955
+      ],
+      "fps": 144
+    },
+    {
+      "browser": "firefox",
+      "test": "speedometer",
+      "url": "https://browserbench.org/Speedometer3.1/#summary",
+      "done": true,
+      "score": "26.6",
+      "elapsedSeconds": 60.38,
+      "viewport": [
+        1920,
+        955
+      ],
+      "confidence": "± 1.9"
+    },
+    {
+      "browser": "firefox",
+      "test": "jetstream",
+      "url": "https://browserbench.org/JetStream2.2/",
+      "done": true,
+      "score": "280.668\nScore",
+      "elapsedSeconds": 79.663,
+      "viewport": [
+        1920,
+        955
+      ]
+    },
+    {
+      "browser": "firefox",
+      "test": "motionmark",
+      "url": "https://browserbench.org/MotionMark1.3.2/",
+      "done": true,
+      "score": "552.87",
+      "elapsedSeconds": 333.335,
+      "viewport": [
+        1920,
+        955
+      ],
+      "fps": 144
+    }
+  ],
+  "startup": [
+    {
+      "Browser": "Chrome",
+      "Run": 1,
+      "Seconds": 1.165,
+      "Date": "2026-11-18"
+    },
+    {
+      "Browser": "Chrome",
+      "Run": 2,
+      "Seconds": 1.079,
+      "Date": "2026-11-18"
+    },
+    {
+      "Browser": "Chrome",
+      "Run": 3,
+      "Seconds": 1.103,
+      "Date": "2026-11-18"
+    },
+    {
+      "Browser": "Edge",
+      "Run": 1,
+      "Seconds": 0.956,
+      "Date": "2026-11-18"
+    },
+    {
+      "Browser": "Edge",
+      "Run": 2,
+      "Seconds": 0.964,
+      "Date": "2026-11-18"
+    },
+    {
+      "Browser": "Edge",
+      "Run": 3,
+      "Seconds": 1.299,
+      "Date": "2026-11-18"
+    },
+    {
+      "Browser": "Firefox",
+      "Run": 1,
+      "Seconds": 1.932,
+      "Date": "2026-11-18"
+    },
+    {
+      "Browser": "Firefox",
+      "Run": 2,
+      "Seconds": 2.049,
+      "Date": "2026-11-18"
+    },
+    {
+      "Browser": "Firefox",
+      "Run": 3,
+      "Seconds": 2.204,
+      "Date": "2026-11-18"
+    }
+  ],
+  "memory": {
+    "secondsAfterReady": 60.1208689,
+    "urls": [
+      "https://learn.microsoft.com/en-us/dotnet/csharp/",
+      "https://learn.microsoft.com/en-us/dotnet/core/introduction",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "https://git-scm.com/docs/git",
+      "https://www.wikipedia.org/"
+    ],
+    "date": "2026-11-18T19:55:26.6686680Z",
+    "conditions": "Три тестовых браузера одновременно, по пять одинаковых вкладок (всего 15); измерение через 60 секунд после подтверждения загрузки. Суммируются Working Set только корневого тестового процесса и его потомков.",
+    "browsers": {
+      "Edge": {
+        "processes": 13,
+        "memoryMiB": 1174.39
+      },
+      "Chrome": {
+        "processes": 12,
+        "memoryMiB": 1033.7
+      },
+      "Firefox": {
+        "processes": 17,
+        "memoryMiB": 1356.82
+      }
+    }
+  },
+  "devtools": {
+    "Chrome": {
+      "cookies": true,
+      "throttling": true,
+      "debugger": true,
+      "emulation": true,
+      "har": true
+    },
+    "Edge": {
+      "cookies": true,
+      "throttling": true,
+      "debugger": true,
+      "emulation": true,
+      "har": true
+    },
+    "Firefox": {
+      "cookies": true,
+      "throttling": true,
+      "debugger": true,
+      "emulation": true,
+      "har": true
+    }
+  },
+  "limitations": [
+    "Один итоговый прогон каждого бенчмарка.",
+    "Фоновая нагрузка ОС и личных приложений полностью не изолирована.",
+    "Запуск без перезагрузки Windows; файловый кэш возможен.",
+    "Working Set может повторно учитывать разделяемые страницы.",
+    "MotionMark: одинаковые 144 fps; внешние результаты при 60 Гц не сравниваются.",
+    "Веб-клиент, HTTP/TTFB и Lighthouse TaskTracker неприменимы."
+  ]
+}
