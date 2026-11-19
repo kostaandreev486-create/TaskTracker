@@ -44,7 +44,7 @@
 - https://git-scm.com/docs/git
 - https://www.wikipedia.org/
 
-Снимки итогов: [Chrome: speedometer](chrome-speedometer.png), [Chrome: jetstream](chrome-jetstream.png), [Chrome: motionmark](chrome-motionmark.png), [Edge: speedometer](edge-speedometer.png), [Edge: jetstream](edge-jetstream.png), [Edge: motionmark](edge-motionmark.png), [Firefox: speedometer](firefox-speedometer.png), [Firefox: jetstream](firefox-jetstream.png), [Firefox: motionmark](firefox-motionmark.png).
+Все 21 снимок находятся в архиве [screenshots.zip](screenshots.zip), внутри папки `screenshots`: результаты трёх бенчмарков, вкладки замера памяти и проверки DevTools для каждого браузера.
 
 ## 3. Применимость к клиенту TaskTracker
 
@@ -73,7 +73,7 @@ TTFB, запросы каталога/API/должников, число зап�
 | Просмотр флагов cookie | Проверено | Проверено | Проверено |
 | Экспорт HAR | Проверено | Проверено | Проверено |
 
-Контрольная кнопка выполняет запрос и вычисляет сумму 10 + 20 + 30; после продолжения из отладчика выводится 60. Официальные описания инструментов: [Chrome DevTools](https://developer.chrome.com/docs/devtools/overview), [Edge DevTools](https://learn.microsoft.com/en-us/microsoft-edge/devtools/overview), [Firefox DevTools](https://firefox-source-docs.mozilla.org/devtools-user/). Снимки практической проверки приложены отдельно.
+Контрольная кнопка выполняет запрос и вычисляет сумму 10 + 20 + 30; после продолжения из отладчика выводится 60. Официальные описания инструментов: [Chrome DevTools](https://developer.chrome.com/docs/devtools/overview), [Edge DevTools](https://learn.microsoft.com/en-us/microsoft-edge/devtools/overview), [Firefox DevTools](https://firefox-source-docs.mozilla.org/devtools-user/). Снимки практической проверки находятся в папке `screenshots` внутри `screenshots.zip`.
 
 ## 6. Lighthouse
 
