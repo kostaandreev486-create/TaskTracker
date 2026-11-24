@@ -1,0 +1,13 @@
+[
+ {"id":"C01","name":"Обычное создание; отложенное сохранение","initial":"missing","title":"Модуль 8","description":"Описание проверки","assignee":"Тестовый исполнитель","priority":"3","status":"2","date":"30.11.2026","expectedId":1,"expectedPriority":2,"expectedStatus":1,"expectedDate":"2026-11-30"},
+ {"id":"C02","name":"Непустой список и разрыв ID","initial":"seed","title":"Следующая задача","description":"Проверка Max","assignee":"Тестовый исполнитель","priority":"1","status":"3","date":"-","expectedId":8,"expectedPriority":0,"expectedStatus":2,"expectedDate":null},
+ {"id":"C03","name":"Пустое название","initial":"missing","title":"","description":"Проверка отказа","assignee":"","priority":"2","status":"1","date":"-","reject":true},
+ {"id":"C04","name":"Название только из пробелов","initial":"seed","title":"   ","description":"","assignee":"","priority":"2","status":"1","date":"","reject":true},
+ {"id":"C05","name":"Неизвестные приоритет и статус","initial":"missing","title":"Значения по умолчанию","description":"","assignee":"","priority":"9","status":"x","date":"-","expectedId":1,"expectedPriority":1,"expectedStatus":0,"expectedDate":null},
+ {"id":"C06","name":"Неверная календарная дата","initial":"missing","title":"Неверная дата","description":"","assignee":"","priority":"2","status":"1","date":"31.02.2026","expectedId":1,"expectedPriority":1,"expectedStatus":0,"expectedDate":null,"dateWarning":true},
+ {"id":"C07","name":"Пустая строка срока","initial":"missing","title":"Без срока","description":"","assignee":"","priority":"1","status":"2","date":"","expectedId":1,"expectedPriority":0,"expectedStatus":1,"expectedDate":null},
+ {"id":"C08","name":"Пустое хранилище и дефис с пробелами","initial":"whitespace","title":"Без даты","description":"","assignee":"","priority":"3","status":"3","date":"   -   ","expectedId":1,"expectedPriority":2,"expectedStatus":2,"expectedDate":null},
+ {"id":"C09","name":"Прошлая дата; пробелы в названии сохраняются","initial":"missing","title":"  Прошлый срок  ","description":"","assignee":"","priority":"2","status":"1","date":" 01.01.2000 ","expectedId":1,"expectedPriority":1,"expectedStatus":0,"expectedDate":"2000-01-01"},
+ {"id":"C10","name":"Ошибка записи после сообщения об успехе","initial":"directory","title":"Проверка сохранения","description":"","assignee":"","priority":"2","status":"1","date":"-","saveFailure":true},
+ {"id":"C12","name":"JSON null при загрузке","initial":"json-null","title":"После null","description":"","assignee":"","priority":"2","status":"1","date":"-","expectedId":1,"expectedPriority":1,"expectedStatus":0,"expectedDate":null}
+]
