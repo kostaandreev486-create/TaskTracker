@@ -67,7 +67,7 @@ static void AddTask(TaskService service)
     Console.Write("Исполнитель: ");
     var assignee = Console.ReadLine();
 
-    var task = new TaskItem
+    var createdTask = new TaskItem
     {
         Title = title ?? string.Empty,
         Description = description ?? string.Empty,
@@ -79,8 +79,8 @@ static void AddTask(TaskService service)
 
     try
     {
-        service.Add(task);
-        Console.WriteLine($"Задача создана. ID: {task.Id}");
+        service.Add(createdTask);
+        Console.WriteLine($"Задача создана. ID: {createdTask.Id}");
     }
     catch (Exception ex)
     {
