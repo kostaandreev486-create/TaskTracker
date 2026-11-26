@@ -18,6 +18,19 @@ public class TaskService
 
     public void Add(TaskItem task)
     {
+        ValidateTask(task);
+
+        task.Id = tasks.Count == 0
+            ? 1
+            : tasks.Max(task => task.Id) + 1;
+
+        task.CreatedAt = DateTime.Now;
+
+        tasks.Add(task);
+    }
+
+    private static void ValidateTask(TaskItem task)
+    {
         if (task == null)
         {
             throw new ArgumentNullException(nameof(task));
@@ -27,14 +40,6 @@ public class TaskService
         {
             throw new ArgumentException("Название задачи не может быть пустым.");
         }
-
-        task.Id = tasks.Count == 0
-            ? 1
-            : tasks.Max(task => task.Id) + 1;
-
-        task.CreatedAt = DateTime.Now;
-
-        tasks.Add(task);
     }
 
     public TaskItem? GetById(int id)
