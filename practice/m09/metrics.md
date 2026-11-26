@@ -8,7 +8,7 @@
 
 26.11.2026, Windows 10 Pro 19045; .NET SDK 8.0.425; приложение .NET 8.0.31; PowerShell 7.6.9; Lizard 1.26.1, режим C#. VS Code 1.147.0, установлены C# Dev Kit 3.40.215 и C# 2.160.4; Visual Studio Community 2022 17.14.45, сборка 17.14.37906.3. В Visual Studio использованы штатные инструменты C#; отдельные сторонние анализаторы не добавлялись.
 
-Действуют .editorconfig и .gitattributes М04: UTF-8 без BOM, 4 пробела, LF и завершающая новая строка. SDK и правила до/после одинаковы. Сборка проверяет фактический TaskTracker.csproj; исходный минимальный .sln без конфигураций не используется как доказательство сборки. Команда dotnet format проверяет этот же .csproj и абсолютные пути двух выбранных файлов с --verify-no-changes --no-restore; сам форматтер SDK использует Runtime 8.0.31, отдельно от приложения.
+Использовал .editorconfig и .gitattributes М04: UTF-8 без BOM, 4 пробела, LF и завершающую новую строку. До и после применял одинаковые SDK и правила. Сборку и dotnet format проверил на TaskTracker.csproj; для форматтера указал оба изменённых файла и параметры --verify-no-changes --no-restore.
 
 В М08 использовал Runtime 8.0.34. Для сопоставимого сравнения оба прогона М09 выполнил на Runtime 8.0.31; версию проверил через Environment.Version в C11.
 
@@ -22,13 +22,13 @@
 | Форматирование | Shift+Alt+F показала сообщение об отсутствии активного форматтера C#; это ограничение данного режима запуска | Edit.FormatDocument выполнена; байты сохранённого файла до/после команды совпали |
 | Диагностика | Статус Limited Activation / The workspace is not trusted; No Problems не принимается за полный анализ C# | После реальной сборки: 0 ошибок, 0 предупреждений, 1 информационное CA1510 с предложением ThrowIfNull |
 
-Ограничения VS Code относятся к фактическому режиму открытой папки, а не к общим возможностям продукта. Настройки доверия не менялись. Методичка допускает точечное ручное переименование при недоступной команде; обе IDE внесли подтверждённые изменения в код. В VS Code область проверена тремя выделениями и diff, в Visual Studio — настоящим preview вызова и объявления. Снимки доступны в screenshots.zip.
+В VS Code работал в Restricted Mode: команда F2 не открыла Rename Symbol, C#-форматтер был недоступен. Параметры доверия не изменял; выполнил ручное переименование трёх употреблений и проверил diff. В Visual Studio выполнил Extract Method и просмотрел вызов и объявление через preview. Результаты сохранил в screenshots.zip.
 
 ## Изменения и сохранённый контракт
 
-7ee7e41: локальный task → createdTask в AddTask — объявление, аргумент service.Add и подстановка ID в сообщении; другие одноимённые переменные не менялись. Тип, область видимости, значения и порядок действий сохранены.
+7ee7e41: переименовал локальный task в createdTask в AddTask — в объявлении, аргументе service.Add и подстановке ID в сообщении. Сохранил тип, область видимости, значения и порядок действий.
 
-84e1198: обе проверки аргумента вынесены в ValidateTask. Параметр — TaskItem task, результат — void, видимость — private, метод static, полей экземпляра не использует. Сохранены null-guard, проверка IsNullOrWhiteSpace, ArgumentNullException с nameof(task) и ArgumentException с прежним текстом. ValidateTask вызывается до ID, CreatedAt и tasks.Add. Публичный Add и обработка исключений интерфейса не менялись.
+84e1198: выделил обе проверки аргумента в private static void ValidateTask(TaskItem task). Сохранил проверку null, IsNullOrWhiteSpace, ArgumentNullException с nameof(task) и ArgumentException с прежним текстом. Вызов разместил до ID, CreatedAt и tasks.Add. Сохранил публичный Add и обработку исключений интерфейса.
 
 a60cc6a: отдельно проверил окончания строк. После Extract Method в Visual Studio обнаружил в TaskService.cs одно CRLF и 89 LF. Edit.FormatDocument не изменила байты файла; затем привёл CRLF к LF. Индекс Git уже хранит LF, поэтому отдельного содержательного diff исходника после нормализации нет. Проверил оба файла: i/lf и w/lf, UTF-8 без BOM, отступы по 4 пробела; git diff --check не находит замечаний.
 
@@ -48,7 +48,7 @@ NLOC — строки кода без пустых строк и коммент�
 
 ## Повторение замеров
 
-Использовать SDK 8.0.425 и Lizard 1.26.1. При нескольких SDK выбрать путь к исследованному dotnet.exe явно.
+Для повторения замеров использую SDK 8.0.425 и Lizard 1.26.1. При нескольких установленных SDK явно указываю путь к выбранному dotnet.exe.
 
 ```powershell
 dotnet build src/TaskTracker/TaskTracker.csproj --configuration Release
@@ -61,3 +61,8 @@ pwsh -NoProfile -File practice/m08/checks/run-checks.ps1
 ```
 
 Повторил все 12 исходных случаев до и после на новых изолированных учебных данных. Сравнение записал в [regression.md](regression.md), первичные журналы и состояния сохранил в regression-evidence.zip. Ошибку C10 подтвердил как базовое поведение и описал в [задаче №10](https://github.com/kostaandreev486-create/TaskTracker/issues/10).
+
+
+## Комментарии к PR
+
+Получил от MelnikovAnton2004 два комментария к строкам кода и общий итог проверки без замечаний. Ссылки: [ValidateTask](https://github.com/kostaandreev486-create/TaskTracker/pull/11#discussion_r4709156113), [createdTask](https://github.com/kostaandreev486-create/TaskTracker/pull/11#discussion_r4709162950), [итог](https://github.com/kostaandreev486-create/TaskTracker/pull/11#issuecomment-7193694226).
