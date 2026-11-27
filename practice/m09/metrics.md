@@ -1,6 +1,6 @@
 # М09 — характеристики сценария создания задачи
 
-В качестве базы использовал версию М08 bc9060df7cba9130b8ade486c4e0f950cdfa7acc. Итоговый код зафиксировал в a60cc6a; логические изменения — в 7ee7e41 и 84e1198. Работу выполнил в ветке practice/m09. Результаты опубликовал в [PR №11](https://github.com/kostaandreev486-create/TaskTracker/pull/11), который слит в main и закрыт.
+В качестве базы использовал версию М08 bc9060df7cba9130b8ade486c4e0f950cdfa7acc. Итоговый код зафиксировал в a60cc6a; логические изменения — в 7ee7e41 и 84e1198. Работу выполнил в ветке practice/m09. Итоговую версию опубликовал в [PR №12](https://github.com/kostaandreev486-create/TaskTracker/pull/12).
 
 Сценарий: [алгоритм М08](../m08/algorithm.md) и [исходные проверки](../m08/characterization.md). Целевые файлы — src/TaskTracker/Program.cs и src/TaskTracker/Services/TaskService.cs. Сравниваются AddTask, Add и новый ValidateTask, а не метрики разных участков проекта.
 
@@ -65,4 +65,4 @@ pwsh -NoProfile -File practice/m08/checks/run-checks.ps1
 
 ## Комментарии к PR
 
-Получил от MelnikovAnton2004 два комментария к строкам кода и общий итог проверки без замечаний. Ссылки: [ValidateTask](https://github.com/kostaandreev486-create/TaskTracker/pull/11#discussion_r4709156113), [createdTask](https://github.com/kostaandreev486-create/TaskTracker/pull/11#discussion_r4709162950), [итог](https://github.com/kostaandreev486-create/TaskTracker/pull/11#issuecomment-7193694226).
+В PR №11 получил от MelnikovAnton2004 два комментария к строкам кода и общий итог проверки без замечаний. Ссылки: [ValidateTask](https://github.com/kostaandreev486-create/TaskTracker/pull/11#discussion_r4709156113), [createdTask](https://github.com/kostaandreev486-create/TaskTracker/pull/11#discussion_r4709162950), [итог](https://github.com/kostaandreev486-create/TaskTracker/pull/11#issuecomment-7193694226).
