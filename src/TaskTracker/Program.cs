@@ -21,8 +21,19 @@ while (true)
 
     if (choice == null || choice == "0") // конец ввода (Ctrl+Z) или «0» — сохранить и выйти
     {
-        storage.Save(taskService.GetAll());
-        break;
+        if (TrySave(storage, taskService))
+        {
+            break;
+        }
+
+        if (choice == null)
+        {
+            Environment.ExitCode = 1;
+            break;
+        }
+
+        Pause();
+        continue;
     }
 
     HandleMenuChoice(storage, taskService, reportFile, choice);
@@ -54,7 +65,7 @@ static void ShowTasks(List<TaskItem> tasks)
     Pause();
 }
 
-static void AddTask(TaskService service)
+static void AddTask(TaskStorage storage, TaskService service)
 {
     Console.Clear();
 
@@ -80,7 +91,14 @@ static void AddTask(TaskService service)
     try
     {
         service.Add(createdTask);
-        Console.WriteLine($"Задача создана. ID: {createdTask.Id}");
+        if (TrySave(storage, service))
+        {
+            Console.WriteLine($"Задача сохранена. ID: {createdTask.Id}");
+        }
+        else
+        {
+            Console.WriteLine($"Задача осталась в памяти. ID: {createdTask.Id}");
+        }
     }
     catch (Exception ex)
     {
@@ -270,6 +288,20 @@ static void Pause()
     Console.ReadLine();
 }
 
+static bool TrySave(TaskStorage storage, TaskService service)
+{
+    try
+    {
+        storage.Save(service.GetAll());
+        return true;
+    }
+    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+    {
+        Console.WriteLine("Не удалось сохранить задачи. Проверьте доступ к файлу данных.");
+        return false;
+    }
+}
+
 static void ShowMainMenu()
 {
     Console.Clear();
@@ -296,16 +328,21 @@ static void HandleMenuChoice(TaskStorage storage, TaskService taskService, strin
             ShowTasks(taskService.GetAll());
             break;
         case "2":
-            AddTask(taskService);
-            storage.Save(taskService.GetAll());
+            AddTask(storage, taskService);
             break;
         case "3":
             EditTask(taskService);
-            storage.Save(taskService.GetAll());
+            if (!TrySave(storage, taskService))
+            {
+                Pause();
+            }
             break;
         case "4":
             DeleteTask(taskService);
-            storage.Save(taskService.GetAll());
+            if (!TrySave(storage, taskService))
+            {
+                Pause();
+            }
             break;
         case "5":
             SearchTasks(taskService);
