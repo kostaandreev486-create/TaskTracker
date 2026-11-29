@@ -23,7 +23,7 @@ public class TaskReportService
 
     public string BuildSummary()
     {
-        var tasks = _taskService.GetAll().ToList();
+        var tasks = _taskService.GetAll();
         var builder = new StringBuilder();
         builder.AppendLine("=== Отчёт по задачам ===");
 

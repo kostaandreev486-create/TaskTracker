@@ -28,11 +28,10 @@ if (mode == "benchmark")
         return result;
     }
 
-    _ = RunBatch(); // Один прогрев тем же пакетом вызовов.
+    var expected = RunBatch(); // Один прогрев тем же пакетом вызовов.
     var runs = new List<object>();
     var times = new List<double>();
     var allocations = new List<long>();
-    var expected = service.BuildSummary();
     for (var run = 1; run <= 5; run++)
     {
         GC.Collect();
