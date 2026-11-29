@@ -47,12 +47,25 @@ public class CsvReportExporter
         return fullPath;
     }
 
-    // Экранирование по RFC 4180: значение с запятой, кавычкой или переводом строки берётся в кавычки
+    // Подготовка однострочного текстового поля для Excel и экранирование CSV.
     private static string Escape(string? value)
     {
         value ??= string.Empty;
 
-        if (value.IndexOfAny([',', '"', ';', '\r', '\n']) < 0)
+        if (value.Any(char.IsControl))
+        {
+            // Управляющие символы не должны менять структуру строк при импорте CSV.
+            value = new string(value.Select(character => char.IsControl(character) ? ' ' : character).ToArray());
+        }
+
+        var significant = value.AsSpan().TrimStart();
+        if (!significant.IsEmpty && significant[0] is '=' or '+' or '-' or '@' or '＝' or '＋' or '－' or '＠')
+        {
+            // Табуляция внутри кавычек сохраняет формулоподобный ввод как текст в Excel.
+            value = "\t" + value;
+        }
+
+        if (value.IndexOfAny([',', '"', ';', '\r', '\n', '\t']) < 0)
         {
             return value;
         }
