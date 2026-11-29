@@ -156,6 +156,24 @@ $domainResult = $domainText | ConvertFrom-Json
 Check $domainResult.passed 'Domain check failed'
 $results += $domainResult
 $domainText | Set-Content -LiteralPath (Join-Path $evidence 'C11.json') -Encoding UTF8
+$eofDir = Join-Path $WorkRoot 'E01'
+$eofOut = Join-Path $evidence 'E01'
+New-Item -ItemType Directory -Path (Join-Path $eofDir 'data/tasks.json'),$eofOut | Out-Null
+$eofSession = [TaskTrackerConsoleSession]::new((Join-Path $app 'TaskTracker.exe'),$eofDir)
+try {
+    $null = $eofSession.WaitFor('Выберите действие:')
+    $eofSession.SendLine([string][char]26)
+    $eofSession.WaitExit()
+    $eofText = Plain $eofSession.Transcript
+    Check ($eofSession.ExitCode -eq 1) 'Expected controlled failure on EOF'
+    Check ($eofText.Contains('Не удалось сохранить задачи.') -and -not $eofText.Contains('UnauthorizedAccessException')) 'Unexpected EOF failure output'
+    Check (Test-Path -LiteralPath (Join-Path $eofDir 'data/tasks.json') -PathType Container) 'EOF changed obstruction'
+    $eofResult = @{id='E01';name='Конец ввода при отказе записи';passed=$true;exitCode=$eofSession.ExitCode;obstruction='directory'}
+    $eofResult | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $eofOut 'result.json') -Encoding utf8
+    [IO.File]::WriteAllText((Join-Path $eofOut 'console.txt'),$eofText)
+    $results += $eofResult
+    Write-Output 'E01 PASS controlled EOF failure'
+} finally { $eofSession.Dispose() }
 $sha = (& git -C $ProjectRoot rev-parse HEAD).Trim()
 $summary = [ordered]@{observedAt=[DateTime]::Now.ToString('o');timeZone=[TimeZoneInfo]::Local.Id;phase=$Phase;sourceCommit=$sha;sourceHashes=$sourceHashes;appSha256=(Get-FileHash -LiteralPath (Join-Path $app 'TaskTracker.dll') -Algorithm SHA256).Hash.ToLowerInvariant();sdk=(& $DotnetPath --version);cases=$results;passed=$results.Count;failed=0}
 $summary | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $evidence 'summary.json') -Encoding UTF8
