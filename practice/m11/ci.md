@@ -4,15 +4,18 @@
 
 Создал practice/m11 от main после М10, база c2f0837a98a37b9b8ca3641fc0cf121653f1ac68. Проверки начал 01.12.2026. Использовал Windows 10, .NET SDK 8.0.425, .NET Runtime 8.0.31, PowerShell 7.6.9 и Git Bash.
 
-Взял правило Title из строки 2 [реестра М02](../m02/input-points.md). TaskTracker не использует HTTP: проверкой серверного слоя считаю правило логики TaskService. Проследил создание задачи через Program.AddTask → TaskService.Add → ValidateTask. Проверка выполняется до назначения ID, CreatedAt и добавления в список.
+Взял правило Title из строки 2 [реестра М02](../m02/input-points.md). TaskTracker не использует HTTP: проверкой серверного слоя считаю правило логики TaskService. Проследил создание задачи через Program.AddTask → TaskService.Add → ValidateTask: вызов сервиса находится в Program.cs:93, проверка — в TaskService.cs:21, условие пустого названия — в TaskService.cs:39. Проверка выполняется до назначения ID, CreatedAt и добавления в список.
 
-Запустил из корня проекта:
+Проверку разместил непосредственно в шаге Check validator contract файла pp03-quality.yml. Для локального повтора выполняю из корня проекта в PowerShell 7 при доступном в PATH .NET SDK:
 
 ```powershell
-./practice/m11/validator-smoke.ps1
+$workflow = Get-Content .github/workflows/pp03-quality.yml -Raw
+$step = ($workflow -split '(?m)^        run: \|\r?$')[-1]
+$step = $step -replace '(?m)^          ', ''
+& ([scriptblock]::Create($step))
 ```
 
-При отдельной установке SDK передаю его исполняемый файл через параметр DotnetPath. Скрипт создаёт временный проверочный проект .NET 8 и вызывает реальный TaskService.Add; исходный код приложения не меняю.
+Шаг создаёт временный проверочный проект .NET 8 и вызывает реальный TaskService.Add; исходный код приложения не меняю.
 
 | Случай | Вход | Ожидание | Получил |
 |---|---|---|---|
@@ -20,11 +23,13 @@
 | S02 | Пустая строка | ArgumentException, список и поля задачи не изменены | PASS |
 | S03 | Три пробела | ArgumentException, список и поля задачи не изменены | PASS |
 
-Получил 3/3 PASS, .NET 8.0.31. Проверку сохранил в [validator-smoke.ps1](validator-smoke.ps1).
+Получил 3/3 PASS, .NET 8.0.31. Код трёх случаев сохранил внутри [workflow](../../.github/workflows/pp03-quality.yml).
 
 ## Автоматическая проверка PR
 
-Подготовил [.github/workflows/pp03-quality.yml](../../.github/workflows/pp03-quality.yml) для C#/.NET 8. Запускаю workflow PP03 quality на pull_request и push в main. Job PP03 .NET checks собирает src/TaskTracker/TaskTracker.csproj в Release и запускает validator-smoke.ps1. Зафиксировал SDK 8.0.425 и среду ubuntu-24.04. Выдал workflow только contents: read, сохранение учётных данных checkout отключил.
+Подготовил [.github/workflows/pp03-quality.yml](../../.github/workflows/pp03-quality.yml) для C#/.NET 8. Запускаю workflow PP03 quality на pull_request и push в main. Job PP03 .NET checks собирает src/TaskTracker/TaskTracker.csproj в Release и проверяет контракт сервиса кодом внутри workflow. Зафиксировал SDK 8.0.425 и среду ubuntu-24.04. Выдал workflow только contents: read, сохранение учётных данных checkout отключил.
+
+В журнале CI получил .NET Runtime 8.0.34, локально — 8.0.31. SDK в обоих случаях 8.0.425; контракт трёх случаев прошёл в обеих средах.
 
 | Этап | SHA | Результат и ссылка |
 |---|---|---|
@@ -96,3 +101,7 @@ git -C "$lab/remote.git" rev-parse practice/demo
 ```
 
 Ожидаю код 0 у рабочей ветки и ненулевой код у main; main сохраняет исходный SHA. GitHub.com не исполняет этот файл из practice/m11: там действует настроенное правило ветки.
+
+## Контроль основного PR
+
+Для версии 8dbe2204d08b543a1b738eb39f617df6c10e4cb6 получил [успешный CI основного PR](https://github.com/kostaandreev486-create/TaskTracker/actions/runs/46635161856). Повторным чтением API подтвердил правило main, обязательный PP03 .NET checks и действие правила для администратора. PR №14 открыт из practice/m11 в main; ветка актуальна, GitHub показывает возможность слияния после выполнения условий. Обязательное одобрение ревью не включено.
