@@ -1,0 +1,28 @@
+name: PP03 quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  dotnet-checks:
+    name: PP03 .NET checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Set up .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '8.0.425'
+      - name: Build TaskTracker
+        run: dotnet build src/TaskTracker/TaskTracker.csproj --configuration Release --nologo
+      - name: Check validator contract
+        shell: pwsh
+        run: ./practice/m11/validator-smoke.ps1

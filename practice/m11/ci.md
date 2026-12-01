@@ -21,3 +21,7 @@
 | S03 | Три пробела | ArgumentException, список и поля задачи не изменены | PASS |
 
 Получил 3/3 PASS, .NET 8.0.31. Проверку сохранил в [validator-smoke.ps1](validator-smoke.ps1).
+
+## Автоматическая проверка PR
+
+Подготовил [.github/workflows/pp03-quality.yml](../../.github/workflows/pp03-quality.yml) для C#/.NET 8. Запускаю workflow PP03 quality на pull_request и push в main. Job PP03 .NET checks собирает src/TaskTracker/TaskTracker.csproj в Release и запускает validator-smoke.ps1. Зафиксировал SDK 8.0.425 и среду ubuntu-24.04. Выдал workflow только contents: read, сохранение учётных данных checkout отключил.
