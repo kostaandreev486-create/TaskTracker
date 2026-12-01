@@ -1,0 +1,10 @@
+#!/bin/sh
+printf 'pre-receive: receiving repository %s\n' "$(pwd)" >&2
+while read -r oldrev newrev refname
+do
+    if [ "$refname" = 'refs/heads/main' ]; then
+        printf 'Rejected: direct update of main is prohibited.\n' >&2
+        exit 1
+    fi
+done
+exit 0
