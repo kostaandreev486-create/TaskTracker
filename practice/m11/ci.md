@@ -36,6 +36,7 @@ $step = $step -replace '(?m)^          ', ''
 | Основной PR №14 | d4fc8104dfa3e9d9582c9b4922edbee5493d0594 | [Успешная сборка и 3/3 проверки](https://github.com/kostaandreev486-create/TaskTracker/actions/runs/46634240671) |
 | Учебная ошибка в PR №15 | 92c8b3a750ec2f2f0d28d777074fd76b95d7593c | [Ожидаемый отказ сборки](https://github.com/kostaandreev486-create/TaskTracker/actions/runs/46634332462) |
 | Исправленный учебный пример | 1909d211b1624cc1293c05cdc63b631ffca8d0a4 | [Успешный повторный прогон](https://github.com/kostaandreev486-create/TaskTracker/actions/runs/46634609759) |
+| Проверка внутри workflow | 72e1c4b466204713af629bd19086f656db3c0942 | [Успешный CI без отдельного файла теста](https://github.com/kostaandreev486-create/TaskTracker/actions/runs/46637026437) |
 
 В practice/m11-ci-demo добавил отдельный M11CiDemo.cs с незакрытой скобкой. Шаг Build TaskTracker обнаружил CS1513: } expected; проверка валидатора не запускалась после ошибки сборки. Удалил только учебный файл и получил зелёный повтор с 3/3 PASS. Временный PR №15 закрыл без слияния; ошибочного файла в practice/m11 нет.
 
