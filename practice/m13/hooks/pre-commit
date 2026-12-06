@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+temp_base=$(cd "${TMPDIR:-/tmp}" && pwd -P)
+snapshot=$(mktemp -d "$temp_base/TaskTracker-M13-index-XXXXXXXX")
+cleanup() {
+    case "$snapshot" in
+        "$temp_base"/TaskTracker-M13-index-*) rm -rf -- "$snapshot" ;;
+        *) printf 'pre-commit: unexpected temporary path; cleanup skipped.\n' >&2 ;;
+    esac
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+git diff --cached --name-only --diff-filter=ACMRD -- \
+    src global.json Directory.Build.props Directory.Build.targets \
+    Directory.Packages.props NuGet.Config nuget.config > "$snapshot/changed.txt"
+if [ ! -s "$snapshot/changed.txt" ]; then
+    printf 'pre-commit: no staged application changes; build skipped.\n'
+    exit 0
+fi
+
+if ! command -v dotnet >/dev/null 2>&1; then
+    printf 'pre-commit: .NET SDK is required in PATH.\n' >&2
+    exit 1
+fi
+
+# Export the index, including staged versions of partially added files.
+git checkout-index --all --prefix="$snapshot/"
+project="$snapshot/src/TaskTracker/TaskTracker.csproj"
+if [ ! -f "$project" ]; then
+    printf 'pre-commit: TaskTracker.csproj is missing from the index.\n' >&2
+    exit 1
+fi
+printf 'pre-commit: building the staged TaskTracker snapshot.\n'
+if dotnet build "$project" --configuration Release --nologo --verbosity quiet \
+    -p:RestoreIgnoreFailedSources=true; then
+    printf 'pre-commit: staged build passed.\n'
+else
+    printf 'pre-commit: commit rejected; fix and stage the C# changes.\n' >&2
+    exit 1
+fi
