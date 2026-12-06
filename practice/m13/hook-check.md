@@ -7,6 +7,10 @@
 В Git Bash выполнил:
 
 ```bash
+export PATH="$(cygpath -u "$LOCALAPPDATA")/Microsoft/dotnet:$PATH"
+export DOTNET_ROOT="$LOCALAPPDATA/Microsoft/dotnet"
+export DOTNET_ROOT_X64="$DOTNET_ROOT"
+dotnet --version
 lab="$(mktemp -d)"
 git clone --local . "$lab/demo"
 cd "$lab/demo"
