@@ -1,6 +1,6 @@
 # Итоги практики ПП.03 по TaskTracker
 
-Собрал результаты М01–М13. Материалы М01–М12 включены в main на базе 3cb674cc24723b76b80ada57028db11cd9996129. М13 подготовил 06.12.2026 в practice/m13; публикацию и слияние выполняю отдельным этапом. Оценку и факт защиты практики здесь не фиксирую.
+Собрал результаты М01–М13. Материалы М01–М12 включены в main на базе 3cb674cc24723b76b80ada57028db11cd9996129. М13 подготовил 06.12.2026 в practice/m13 и опубликовал в [PR №19](https://github.com/kostaandreev486-create/TaskTracker/pull/19). Оценку и факт защиты практики здесь не фиксирую.
 
 | Модуль | Полученный результат | Доказательство | PR или подтверждение истории |
 |---|---|---|---|
@@ -16,7 +16,7 @@
 | М10 | Исправил сохранение, снизил выделения сводки на 33,22% и защитил CSV | [правки и проверки](../m10/fix-log.md), [отчёт](../m10/ISPO332_Andreev_M10.docx) | [PR №13](https://github.com/kostaandreev486-create/TaskTracker/pull/13) |
 | М11 | Настроил CI, защиту main и проверил серверный Git-хук | [контракт и CI](../m11/ci.md), [отчёт](../m11/ISPO332_Andreev_M11.docx) | [PR №14](https://github.com/kostaandreev486-create/TaskTracker/pull/14); [дополнение №16](https://github.com/kostaandreev486-create/TaskTracker/pull/16) |
 | М12 | Провёл инспекцию с независимым участником; I01 перенёс в Issue №18 | [журнал инспекции](../m12/defects.md), [отчёт](../m12/ISPO332_Andreev_M12.docx) | [PR №17](https://github.com/kostaandreev486-create/TaskTracker/pull/17) |
-| М13 | Проверил правило Title и индексированный код; подготовил итоговый комплект | [локальный хук](hook-check.md), [отчёт](../m13/ISPO332_Andreev_M13.docx) | PR practice/m13 → main открою при публикации |
+| М13 | Проверил правило Title и индексированный код; подготовил итоговый комплект | [локальный хук](hook-check.md), [отчёт](../m13/ISPO332_Andreev_M13.docx) | [PR №19](https://github.com/kostaandreev486-create/TaskTracker/pull/19) |
 
 ## Цепочка выбранного сценария
 
